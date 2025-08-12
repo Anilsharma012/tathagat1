@@ -1,0 +1,71 @@
+$(window).scroll(function(){
+    var scrollY = $(window).scrollTop();
+    var headerHeight = $(".site-header").height();
+    if (scrollY > (headerHeight)) {
+        $("body").css({"margin-top":"50px"})
+        $(".site-header").removeClass("hide").addClass("show")
+    }else{
+        $(".site-header").removeClass("show").addClass("hide")
+        $("body").css({"margin-top":"0px"})
+    }
+});
+
+document.addEventListener("scroll" , () => {
+    var new_site = document.querySelector(".site-header");
+    if(new_site){
+        if(window.scrollY > 0){
+            new_site.classList.add('scroll');
+        }else{
+            new_site.classList.remove('scroll');
+        }
+    }
+})
+
+
+let btn_play = document.getElementsByClassName("video-btn");
+for (let index = 0; index < btn_play.length; index++) {
+    const element = btn_play[index];
+    element.onclick = function(){
+        document.getElementById("video_frame").setAttribute("src", this.getAttribute("data-url"));
+    document.getElementById("modalTitleId").innerHTML = this.getAttribute("data-title");
+    }
+}
+$('#modalId').on('hidden.bs.modal', function () {
+    document.getElementById("video_frame").setAttribute("src", "");
+});
+
+// var modalId = document.getElementById('modalId');
+//     modalId.addEventListener('show.bs.modal', function (event) {
+//           let button = event.relatedTarget;
+//           let recipient = button.getAttribute('data-bs-whatever');
+// });
+
+// var hamburger = document.getElementById("hamburger");
+// var items = document.querySelector(".msc-navbar-design-main");
+// hamburger.addEventListener("click", function(){
+//     hamburger.classList.toggle("active");
+//     items.classList.toggle("active");
+//     if(items.classList.contains("nav-show")){
+//         items.classList.remove("nav-show");
+//     }else{
+//         items.classList.add("nav-show");
+//     }
+// })
+
+
+
+$("fixmeeting").on('show.bs.modal', function(){
+    $(this).attr('aria-hidden', 'false');
+    $(this).find('input:first').focus();
+})
+$("fixmeeting").on('show.bs.modal', function(){
+    $(this).attr('aria-hidden', 'false');
+    $(this).find('input:first').focus();
+})
+
+
+
+
+
+
+    
